@@ -1,23 +1,65 @@
-# registry-template
+# toc-cn — shadcn component registry
 
-You can use the `shadcn` CLI to run your own component registry. Running your own
-component registry allows you to distribute your custom components, hooks, pages, and
-other files to any React project.
+Custom [shadcn/ui](https://ui.shadcn.com) registry for building and sharing components.
 
-> [!IMPORTANT]  
-> This template uses Tailwind v4. For Tailwind v3, see [registry-template-v3](https://github.com/shadcn-ui/registry-template-v3).
+Based on the official [registry-template](https://github.com/shadcn-ui/registry-template).
 
-## Getting Started
+## Quick start
 
-This is a template for creating a custom registry using Next.js.
+```bash
+pnpm install
+pnpm dev
+```
 
-- The template uses a `registry.json` file to define components and their files.
-- The `shadcn build` command is used to build the registry.
-- The registry items are served as static files under `public/r/[name].json`.
-- The template also includes a route handler for serving registry items.
-- Every registry item are compatible with the `shadcn` CLI.
-- We have also added v0 integration using the `Open in v0` api.
+Open [http://localhost:3000](http://localhost:3000) to preview components.
 
-## Documentation
+## Add a new component
 
-Visit the [shadcn documentation](https://ui.shadcn.com/docs/registry) to view the full documentation.
+1. Create source files under `registry/new-york/blocks/your-component/`
+2. Use `@/components/ui/*` imports (not relative paths)
+3. Register the item in `registry.json`
+4. Rebuild and preview:
+
+```bash
+pnpm registry:build
+pnpm dev
+```
+
+## Install in another project
+
+After deploying (or locally while `pnpm dev` is running):
+
+```bash
+npx shadcn add http://localhost:3000/r/table-of-contents.json
+# or production:
+npx shadcn add https://tocn.vercel.app/r/table-of-contents.json
+# or after directory listing:
+npx shadcn add @toc-cn/table-of-contents
+```
+
+## Scripts
+
+| Command | Description |
+|---|---|
+| `pnpm dev` | Start preview app |
+| `pnpm registry:build` | Generate `public/r/*.json` for the CLI |
+| `pnpm build` | Build registry + Next.js (for deploy) |
+
+## Deploy
+
+Push to GitHub and deploy on [Vercel](https://vercel.com). The `prebuild` script runs `shadcn build` automatically.
+
+Set `NEXT_PUBLIC_BASE_URL` to your production URL for the "Open in v0" button.
+
+## Publish to the shadcn directory
+
+Once live and open source, submit a PR to the [registry index](https://ui.shadcn.com/docs/registry/registry-index). See [docs/directory-submission.md](docs/directory-submission.md) for the exact entry and checklist.
+
+```bash
+npx shadcn add @toc-cn/table-of-contents
+```
+
+## Docs
+
+- [Registry getting started](https://ui.shadcn.com/docs/registry/getting-started)
+- [registry.json schema](https://ui.shadcn.com/docs/registry/registry-json)
